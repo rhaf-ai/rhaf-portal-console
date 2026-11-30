@@ -1,0 +1,76 @@
+name: Build Main
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+.x'
+      - ci-*
+    paths-ignore:
+      - '**.md'
+      - LICENSE
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ${{ vars.CONTAINER_REGISTRY }}/${{ vars.CONTAINER_GROUP }}/rhaf-portal-console
+  IMAGE_TAG: ${{ github.ref_name == 'main' && 'latest' || github.ref_name }}
+
+jobs:
+  build:
+    name: Build and push (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: amd64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build container image
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: docker build --platform "linux/$ARCH" -t "$IMAGE:$GITHUB_RUN_ID-$ARCH" .
+      - name: Login to container registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ vars.CONTAINER_REGISTRY }}
+          username: ${{ secrets.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
+      - name: Push container image
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: docker push "$IMAGE:$GITHUB_RUN_ID-$ARCH"
+
+  create-manifests:
+    name: Publish multi-architecture container manifest
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to container registry
+        env:
+          CONTAINER_REGISTRY: ${{ vars.CONTAINER_REGISTRY }}
+          QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
+          QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
+        run: |
+          printf '%s' "$QUAY_PASSWORD" | podman login \
+            --username "$QUAY_USERNAME" --password-stdin "$CONTAINER_REGISTRY"
+      - name: Create and push multi-architecture manifest
+        run: |
+          manifest="$IMAGE:$IMAGE_TAG"
+          # Pair images from this run, including when failed jobs are retried.
+          podman manifest create --all "$manifest" \
+            "docker://$IMAGE:$GITHUB_RUN_ID-amd64" \
+            "docker://$IMAGE:$GITHUB_RUN_ID-arm64"
+          podman manifest push --all "$manifest" "docker://$manifest"

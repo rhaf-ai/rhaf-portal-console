@@ -61,6 +61,16 @@ OC_PASS=<password>
 
 ## Docker image
 
+The Build Main workflow builds Linux AMD64 and ARM64 images on native runners
+and publishes a multi-architecture manifest to Quay. It tags builds from
+`main` as `latest` and builds from release and CI branches with the branch
+name. Pull requests build both architectures without publishing.
+
+To enable publishing, set the GitHub Actions variables `CONTAINER_REGISTRY`
+(to `quay.io`) and `CONTAINER_GROUP` (to the Quay namespace). The Actions
+secrets `QUAY_USERNAME` and `QUAY_PASSWORD` must grant write access to the
+`rhaf-portal-console` image repository.
+
 Before you can deploy your plugin on a cluster, you must build an image and
 push it to an image registry.
 
