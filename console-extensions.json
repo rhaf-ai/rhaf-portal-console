@@ -3,7 +3,7 @@
     "type": "console.page/route",
     "properties": {
       "exact": true,
-      "path": "/example",
+      "path": "/rhaf-portal",
       "component": { "$codeRef": "ExamplePage.ExamplePage" }
     }
   },
@@ -11,8 +11,8 @@
     "type": "console.navigation/href",
     "properties": {
       "id": "example",
-      "name": "%plugin__console-plugin-template~Plugin example%",
-      "href": "/example",
+      "name": "%plugin__rhaf-portal-console~RHAF Portal%",
+      "href": "/rhaf-portal",
       "perspective": "admin",
       "section": "home"
     }

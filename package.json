@@ -1,13 +1,13 @@
 {
-  "name": "console-plugin-template",
+  "name": "rhaf-portal-console",
   "version": "0.0.1",
-  "description": "Template project for OpenShift Console plugins",
+  "description": "RHAF Portal Console",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openshift/console-plugin-template.git"
+    "url": "git+https://github.com/rhaf-ai/rhaf-portal-console.git"
   },
   "scripts": {
     "clean": "rm -rf dist",
@@ -63,10 +63,10 @@
     "typescript": "^5.9.3"
   },
   "consolePlugin": {
-    "name": "console-plugin-template",
+    "name": "rhaf-portal-console",
     "version": "0.0.1",
-    "displayName": "OpenShift Console Plugin Template",
-    "description": "Template project for OpenShift Console plugins. Edit package.json to change this message and the plugin name.",
+    "displayName": "RHAF Portal Console",
+    "description": "RHAF Portal Console",
     "exposedModules": {
       "ExamplePage": "./components/ExamplePage"
     },
