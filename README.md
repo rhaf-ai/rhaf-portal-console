@@ -61,6 +61,10 @@ push it to an image registry.
    helm upgrade -i rhaf-portal-console charts/openshift-console-plugin --namespace rhaf-system --set plugin.image=image-registry.openshift-image-registry svc:5000/rhaf-system/rhaf-portal-console:latest
    ```
 
+5. Display the console:
+   
+   Check the status of the pod with rhaf-portal-console. Once it is ready, open a web browser and navigate to <https://console-openshift-console.apps-crc.testing/dashboards>. In the main menu, you should be able to see RHAF Portal under the Home category.
+
 
 ## Linting
 
