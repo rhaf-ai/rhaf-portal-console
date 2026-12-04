@@ -11,7 +11,7 @@
     "type": "console.navigation/href",
     "properties": {
       "id": "rhaf-portal",
-      "name": "%plugin__console-plugin-template~Plugin example%",
+      "name": "%plugin__rhaf-portal-console~RHAF Portal%",
       "href": "/rhaf-portal",
       "perspective": "admin",
       "section": "home"
