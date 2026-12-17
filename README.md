@@ -30,7 +30,9 @@ In another terminal window, run:
 
 This will run the RHAF Portal Console in a container connected to the cluster
 you've logged into. The plugin HTTP server runs on port 9001 with CORS enabled.
-Navigate to <http://localhost:9000/rhaf-portal> to see the running console.
+Open <http://localhost:9000>. In the OpenShift administrator sidebar, expand
+**RHAF Portal for AI** to open **Overview**, **Products**, **Clients**, or **Activity**.
+Each page currently displays a placeholder.
 
 ### Option 2: CRC (OpenShift 5.0)
 
@@ -63,7 +65,8 @@ push it to an image registry.
 
 5. Display the console:
    
-   Check the status of the pod with rhaf-portal-console. Once it is ready, open a web browser and navigate to <https://console-openshift-console.apps-crc.testing/dashboards>. In the main menu, you should be able to see RHAF Portal under the Home category.
+   Wait for the RHAF Portal Console pod to become ready. Open
+   <https://console-openshift-console.apps-crc.testing/rhaf-portal> in your browser.
 
 
 ## Linting
