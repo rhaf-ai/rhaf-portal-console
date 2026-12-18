@@ -3,18 +3,80 @@
     "type": "console.page/route",
     "properties": {
       "exact": true,
-      "path": "/rhaf-portal",
-      "component": { "$codeRef": "ExamplePage" }
+      "path": ["/rhaf-portal/overview", "/rhaf-portal"],
+      "component": { "$codeRef": "OverviewPage.OverviewPage" }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/rhaf-portal/products",
+      "component": { "$codeRef": "ProductsPage.ProductsPage" }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/rhaf-portal/clients",
+      "component": { "$codeRef": "ClientsPage.ClientsPage" }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/rhaf-portal/activity",
+      "component": { "$codeRef": "ActivityPage.ActivityPage" }
+    }
+  },
+  {
+    "type": "console.navigation/section",
+    "properties": {
+      "id": "rhaf-portal",
+      "name": "%plugin__rhaf-portal-console~RHAF Portal for AI%",
+      "perspective": "admin"
     }
   },
   {
     "type": "console.navigation/href",
     "properties": {
-      "id": "rhaf-portal",
-      "name": "%plugin__rhaf-portal-console~RHAF Portal%",
-      "href": "/rhaf-portal",
+      "id": "rhaf-portal-overview",
+      "name": "%plugin__rhaf-portal-console~Overview%",
+      "href": "/rhaf-portal/overview",
       "perspective": "admin",
-      "section": "home"
+      "section": "rhaf-portal"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "rhaf-portal-products",
+      "name": "%plugin__rhaf-portal-console~Products%",
+      "href": "/rhaf-portal/products",
+      "perspective": "admin",
+      "section": "rhaf-portal"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "rhaf-portal-clients",
+      "name": "%plugin__rhaf-portal-console~Clients%",
+      "href": "/rhaf-portal/clients",
+      "perspective": "admin",
+      "section": "rhaf-portal"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "rhaf-portal-activity",
+      "name": "%plugin__rhaf-portal-console~Activity%",
+      "href": "/rhaf-portal/activity",
+      "perspective": "admin",
+      "section": "rhaf-portal"
     }
   }
 ]
